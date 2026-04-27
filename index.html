@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Threshold Atlas</title>
+    <script type="module" crossorigin src="./assets/index-BPcNHgHd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4BlfOlS7.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">daily build / threshold atlas</p>
+          <h1>Threshold Atlas</h1>
+        </div>
+        <p class="topbar-copy">A reactive cartography table where chemical weather, memory accretion, and user cuts rewrite the land in real time.</p>
+      </header>
+
+      <main class="layout">
+        <section class="viewport-card" aria-label="Visualization viewport">
+          <canvas id="scene" aria-label="Threshold Atlas simulation"></canvas>
+          <div class="viewport-note" aria-live="polite">
+            <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>live field</span>
+            <p id="terrainHint">Click or tap terrain to seed a rupture.</p>
+          </div>
+          <div id="terrainReticle" class="terrain-reticle" aria-hidden="true"></div>
+          <div class="viewport-hud" aria-live="polite">
+            <div>
+              <span class="hud-label">state</span>
+              <strong id="mode-readout">calm bloom</strong>
+            </div>
+            <div>
+              <span class="hud-label">activity</span>
+              <strong id="activity-readout">0.00</strong>
+            </div>
+            <div>
+              <span class="hud-label">memory</span>
+              <strong id="memory-readout">0.00</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Simulation controls">
+          <section class="panel-block intro-block">
+            <p>
+              Click or tap the terrain to seed a rupture. The field grows patterns, the archive layer preserves them,
+              and the preserved ridges bend future growth.
+            </p>
+          </section>
+
+          <section class="panel-block">
+            <label for="feedRange">Pattern density</label>
+            <input id="feedRange" type="range" min="0.01" max="0.09" step="0.001" value="0.034" />
+            <div class="range-row"><span>quiet</span><strong id="feedValue">0.034</strong><span>dense</span></div>
+          </section>
+
+          <section class="panel-block">
+            <label for="killRange">Erosion balance</label>
+            <input id="killRange" type="range" min="0.03" max="0.07" step="0.001" value="0.056" />
+            <div class="range-row"><span>hold</span><strong id="killValue">0.056</strong><span>tear</span></div>
+          </section>
+
+          <section class="panel-block">
+            <label for="memoryRange">Archive drag</label>
+            <input id="memoryRange" type="range" min="0.08" max="0.96" step="0.01" value="0.72" />
+            <div class="range-row"><span>volatile</span><strong id="memoryValue">0.72</strong><span>durable</span></div>
+          </section>
+
+          <section class="panel-block button-grid">
+            <button id="calmBtn" class="primary-btn">Calm bloom</button>
+            <button id="ruptureBtn" class="secondary-btn">Rupture wash</button>
+            <button id="pulseBtn" class="secondary-btn">Inject pulse</button>
+            <button id="resetBtn" class="secondary-btn">Soft reset</button>
+          </section>
+
+          <section class="panel-block stats-block" aria-label="System summary">
+            <div><span>System 1</span><strong>Gray-Scott field</strong></div>
+            <div><span>System 2</span><strong>Archive accretion memory</strong></div>
+            <div><span>System 3</span><strong>Reactive cuts + presets</strong></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+  </body>
+</html>
